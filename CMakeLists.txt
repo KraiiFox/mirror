@@ -27,10 +27,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(sdbus-c++)
 
-# Find libnotify and GTK3
+# Find libnotify
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBNOTIFY REQUIRED libnotify)
-pkg_check_modules(GTK3 REQUIRED gtk+-3.0)
 
 add_executable(ancs_mirror 
     src/main.cpp 
@@ -42,18 +41,15 @@ target_link_libraries(ancs_mirror
     simpleble::simpleble
     sdbus-c++
     ${LIBNOTIFY_LIBRARIES}
-    ${GTK3_LIBRARIES}
 )
 
 target_include_directories(ancs_mirror
     PRIVATE
     ${LIBNOTIFY_INCLUDE_DIRS}
-    ${GTK3_INCLUDE_DIRS}
     src
 )
 
 target_compile_options(ancs_mirror
     PRIVATE
     ${LIBNOTIFY_CFLAGS_OTHER}
-    ${GTK3_CFLAGS_OTHER}
 )
